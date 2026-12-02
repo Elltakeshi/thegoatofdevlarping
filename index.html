@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name – Roblox Developer</title>
+<meta name="description" content="3D scroll portfolio of Your Name, an independent Roblox game developer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Public+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#8fa684;--ink:#14201a;--card:rgba(241,244,236,.9);--accent:#2b4eff;--display:"Bricolage Grotesque",Georgia,sans-serif;--body:"Public Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 var(--body)}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+header.top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:22px 28px}
+.logo{font:800 1.2rem var(--display);text-decoration:none;letter-spacing:-.02em}
+nav a{margin-left:22px;text-decoration:none;font-weight:500}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+main{position:relative;z-index:2}
+section{min-height:100vh;display:flex;align-items:center;padding:90px 6vw}
+section.right{justify-content:flex-end}
+.card{max-width:460px;background:var(--card);padding:30px 32px}
+h1{font:800 clamp(3.2rem,11vw,9rem)/.88 var(--display);letter-spacing:-.045em}
+.hero p{margin-top:22px;max-width:30ch;font-size:1.25rem;font-weight:500}
+.hero{align-items:flex-end;padding-bottom:12vh}
+h2{font:800 clamp(1.8rem,3.6vw,2.5rem)/1.1 var(--display);letter-spacing:-.03em;margin-bottom:16px}
+.card p+p{margin-top:.9em}
+ol{list-style:none;padding:0}
+ol li{padding:14px 0;border-top:1px solid rgba(20,32,26,.25)}
+ol li:first-child{border-top:0;padding-top:0}
+ol b{font:800 1.1rem var(--display)}
+ol span{display:block;font-size:.9rem;opacity:.75}
+.work{padding:14px 0;border-top:1px solid rgba(20,32,26,.25)}
+.work:first-of-type{border-top:0;padding-top:0}
+.work h3{font:800 1.25rem var(--display)}
+.work p{margin:2px 0 6px!important}
+.work a{font-weight:500;text-underline-offset:4px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.links a{padding:10px 18px;border:2px solid var(--ink);text-decoration:none;font-weight:500}
+.links a:hover{background:var(--ink);color:#fff}
+.hint{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:5;font-size:.85rem;font-weight:500;transition:opacity .4s}
+footer{position:relative;z-index:2;padding:18px 6vw 30px;font-size:.85rem}
+@media (max-width:760px){
+  section,section.right{justify-content:center;align-items:flex-end;padding:90px 16px 40px;min-height:110vh}
+  .hero{min-height:100vh}
+  .card{max-width:none;width:100%;padding:22px}
+  nav a{margin-left:14px}
+}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<header class="top">
+  <a class="logo" href="#top">Your Name</a>
+  <nav aria-label="Main"><a href="#about">About</a><a href="#journey">Journey</a><a href="#works">Works</a><a href="#contact">Contact</a></nav>
+</header>
+<div class="hint" id="hint">Scroll ↓</div>
+
+<main id="top">
+  <section class="hero">
+    <div>
+      <h1>Your<br>Name</h1>
+      <p>Independent Roblox developer. I build games, effects and the small details players notice.</p>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="card">
+      <h2>About me</h2>
+      <!-- EDIT: your own story -->
+      <p>I make Roblox games on my own or with friends. I like the whole process: building the world, scripting how it behaves, and polishing it until it feels good to play.</p>
+      <p>I work in Roblox Studio and Luau, and I like mixing gameplay with cinematic effects.</p>
+    </div>
+  </section>
+
+  <section id="journey" class="right">
+    <div class="card">
+      <h2>Journey</h2>
+      <!-- EDIT: your own timeline -->
+      <ol>
+        <li><b>2022</b><span>Started making games in Roblox Studio</span></li>
+        <li><b>2024</b><span>Launched my studio and first big game</span></li>
+        <li><b>2026</b><span>Shipping new games and events</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="card">
+      <h2>Some works</h2>
+      <!-- EDIT: real links -->
+      <div class="work"><h3>Cube</h3><p>The flagship game from my studio, Cube Theory.</p><a href="https://www.roblox.com/games/">Play on Roblox</a></div>
+      <div class="work"><h3>Maze Runner</h3><p>A hand-built maze whose walls shift around the player.</p><a href="https://www.roblox.com/games/">Play on Roblox</a></div>
+      <div class="work"><h3>Meteor Rain</h3><p>A cinematic event: press Q and meteors fall across the map.</p><a href="https://www.roblox.com/games/">Play on Roblox</a></div>
+      <div class="work"><h3>Smash Eggs For Animals</h3><p>Smash eggs, hatch animals, collect them all.</p><a href="https://www.roblox.com/games/">Play on Roblox</a></div>
+    </div>
+  </section>
+
+  <section id="contact" class="right">
+    <div class="card">
+      <h2>Contact me</h2>
+      <p>Want to work together, or talk about a game idea? Send me a message.</p>
+      <div class="links">
+        <a href="https://www.roblox.com/users/49282864/profile">Roblox profile</a>
+        <a href="https://www.roblox.com/groups/">Roblox group</a>
+        <a href="https://discord.com/">Discord</a>
+        <a href="mailto:you@example.com">Email</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>© 2026 Your Name. All rights reserved.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  var canvas=document.getElementById('scene');
+  var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  var scene=new THREE.Scene(); scene.background=new THREE.Color(0x8fa684);
+  var camera=new THREE.PerspectiveCamera(35,1,0.1,50);
+
+  var IMG_W=1346, IMG_H=1168, PH=2.4, PW=PH*IMG_W/IMG_H, DEPTH=0.55;
+  var SEG_X=170, SEG_Y=148;
+
+  // Build a depth map: subject (everything not paper-green) is pushed forward,
+  // with a bulge around the face and torso so it reads as 3D.
+  function buildDepth(img){
+    var w=SEG_X+1,h=SEG_Y+1,d=new Float32Array(w*h);
+    function bulge(u,v,cx,cy,sx,sy){var a=(u-cx)/sx,b=(v-cy)/sy;return Math.exp(-(a*a+b*b));}
+    var mask=null;
+    try{
+      var c=document.createElement('canvas');c.width=w;c.height=h;
+      var x=c.getContext('2d');x.drawImage(img,0,0,w,h);
+      var px=x.getImageData(0,0,w,h).data;
+      var br=0,bg=0,bb=0,n=0,i,j;
+      for(j=0;j<8;j++)for(i=0;i<10;i++){[[i,j],[w-1-i,j]].forEach(function(p){var k=(p[1]*w+p[0])*4;br+=px[k];bg+=px[k+1];bb+=px[k+2];n++;});}
+      br/=n;bg/=n;bb/=n;
+      mask=new Float32Array(w*h);
+      for(i=0;i<w*h;i++){
+        var dr=px[i*4]-br,dg=px[i*4+1]-bg,db=px[i*4+2]-bb,dist=Math.sqrt(dr*dr+dg*dg+db*db);
+        var t=Math.min(1,Math.max(0,(dist-22)/40));mask[i]=t*t*(3-2*t);
+      }
+      for(var pass=0;pass<3;pass++){
+        var tmp=new Float32Array(w*h);
+        for(j=0;j<h;j++)for(i=0;i<w;i++){var s=0,m=0;
+          for(var dy=-2;dy<=2;dy++)for(var dx=-2;dx<=2;dx++){var xx=i+dx,yy=j+dy;if(xx>=0&&yy>=0&&xx<w&&yy<h){s+=mask[yy*w+xx];m++;}}
+          tmp[j*w+i]=s/m;}
+        mask=tmp;
+      }
+    }catch(e){mask=null;} // opened as a local file: fall back to shape-only depth
+    for(var jj=0;jj<h;jj++)for(var ii=0;ii<w;ii++){
+      var u=ii/(w-1),v=jj/(h-1); // v from top
+      var m2=mask?mask[jj*w+ii]:bulge(u,v,.5,.62,.32,.5);
+      var depth=m2*0.55+bulge(u,v,.49,.36,.16,.2)*0.4+bulge(u,v,.5,.8,.28,.2)*0.12*m2;
+      d[(h-1-jj)*w+ii]=depth; // store bottom-up to match plane vertices
+    }
+    return d;
+  }
+
+  var mesh=null;
+  var loader=new THREE.TextureLoader();
+  var img=new Image();
+  img.onload=function(){
+    var tex=loader.load('profile.jpg');
+    tex.minFilter=THREE.LinearFilter;
+    var geo=new THREE.PlaneGeometry(PW,PH,SEG_X,SEG_Y);
+    var d=buildDepth(img),pos=geo.attributes.position;
+    for(var i=0;i<pos.count;i++)pos.setZ(i,d[i]*DEPTH);
+    mesh=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:tex}));
+    scene.add(mesh);
+  };
+  img.src='profile.jpg';
+
+  // Camera path across the page. [progress, camX, camY, camZ, lookX, lookY]
+  var K=[
+    [0.00, 0.00, 0.10, 4.6,  0.00, 0.10],
+    [0.25,-0.95, 0.35, 2.3, -0.55, 0.30],
+    [0.50, 0.95, 0.40, 1.6,  0.55, 0.42],
+    [0.75,-0.95,-0.10, 2.4, -0.55,-0.25],
+    [1.00, 0.60, 0.00, 3.6,  0.55, 0.05]
+  ];
+  function ease(t){return t*t*(3-2*t);}
+  function path(p){
+    var i=0;while(i<K.length-2&&p>K[i+1][0])i++;
+    var a=K[i],b=K[i+1],t=ease(Math.min(1,Math.max(0,(p-a[0])/(b[0]-a[0]))));
+    var o=[];for(var k=1;k<6;k++)o.push(a[k]+(b[k]-a[k])*t);return o;
+  }
+
+  var target=0,cur=0,mx=0,my=0,smx=0,smy=0;
+  function onScroll(){
+    var max=document.documentElement.scrollHeight-innerHeight;
+    target=max>0?scrollY/max:0;
+    document.getElementById('hint').style.opacity=scrollY>60?0:1;
+  }
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function resize(){
+    renderer.setSize(innerWidth,innerHeight,false);
+    camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();onScroll();
+  }
+  addEventListener('resize',resize);resize();
+
+  function frame(){
+    cur+= (target-cur)*(reduce?1:0.07);
+    smx+=(mx-smx)*0.06;smy+=(my-smy)*0.06;
+    var s=path(cur),narrow=Math.max(1,1.05/camera.aspect);
+    // on phones keep the face in the top half, above the text card
+    var lookY=s[4]-(camera.aspect<0.8?0.25*narrow:0), lookX=camera.aspect<0.8?s[3]*0.25:s[3];
+    camera.position.set(s[0]*(camera.aspect<0.8?.5:1)+smx*(reduce?0:0.35),s[1]-smy*(reduce?0:0.2),s[2]*narrow);
+    camera.lookAt(lookX,lookY,0.2);
+    renderer.render(scene,camera);
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+</body>
+</html>
