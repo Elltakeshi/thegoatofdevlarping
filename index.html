@@ -142,8 +142,6 @@ dialog#viewer::backdrop{background:rgba(8,14,10,.86)}
 <div class="ui tl-name"><b data-i="name">タケシ</b><span data-i="role"></span></div>
 <div class="ui tr">
   <small>PORTFOLIO · 2026</small>
-  <!-- EDIT: your GitHub link -->
-  <a class="circ" href="https://github.com/" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
   <button class="pill" id="lang" type="button" aria-label="Language">English</button>
 </div>
 <div class="ui vert" data-i="vert"></div>
@@ -189,7 +187,6 @@ dialog#viewer::backdrop{background:rgba(8,14,10,.86)}
         <a href="https://www.roblox.com/users/49282864/profile" data-i="lRoblox"></a>
         <a href="https://www.roblox.com/groups/" data-i="lGroup"></a>
         <a href="https://discord.com/">Discord</a>
-        <a href="mailto:you@example.com" data-i="lMail"></a>
       </div>
     </div>
   </section>
@@ -215,7 +212,7 @@ var TEXT={
   contactP:"一緒に作りたい方、ゲームのアイデアがある方は、お気軽にご連絡ください。",
   lRoblox:"Roblox プロフィール",lGroup:"Roblox グループ",lMail:"メール",
   hint:"クリックで拡大",close:"閉じる ✕",on:"🔊 サウンド ON",off:"🔇 サウンド OFF",nofile:"音声ファイルがありません",langBtn:"English",title:"タケシ – Roblox デベロッパー"},
- en:{name:"Takeshi",role:"Game Developer",vert:"dev",tag:"CODE · ART · PLAY",scroll:"SCROLL",
+ en:{name:"Takeshi",role:"Game Developer",vert:"ROBLOX DEVELOPER",tag:"CODE · ART · PLAY",scroll:"SCROLL",
   heroTitle:"About Takeshi",
   heroP:"I'm Takeshi. I studied software engineering at Osaka University and I build games on Roblox, exploring playful ideas where code meets art.",
   aboutH:"About",
@@ -244,6 +241,8 @@ var RESUME=[
    "Integrated a third-party shooter framework (XSF 3.0.0) into my own game",
    "Configured admin and permission systems around owner and group IDs"]}}
 ];
+// Where your files live. "" = uploaded normally next to index.html. If you ever use a folder, put its name here, like "media/".
+var MEDIA_DIR="";
 // ONE entry per category. List your files in "media". Videos (.mp4) and images (.jpg/.png) cycle as you scroll.
 // A file that does not exist is skipped automatically, so you can list extras and upload them later.
 // For a big video, upload it to YouTube and write "yt:VIDEO_ID" instead of a file name.
@@ -252,15 +251,15 @@ var WORKS=[
   ja:"Robloxで開発するのは楽しいし、最高！これからもダバダベドゥな、とんでもないものを作るよ（笑）",
   en:"I enjoy Roblox developing, it's cool! And I'll keep making crazy things, dabadabedo, ahaha.",
   link:{href:"https://www.roblox.com/users/49282864/profile",ja:"Roblox プロフィール",en:"Roblox profile"},
-  media:["media/roblox-1.mp4","media/roblox-2.mp4","media/roblox-1.jpg","media/roblox-2.jpg","media/roblox-3.jpg"]},
+  media:["roblox-1.mp4","roblox-2.mp4","roblox-1.jpg","roblox-2.jpg","roblox-3.jpg"]},
  {title:"Blender",
   ja:"Blenderを使うのは、ジェット機に乗るよりすごいよ、まじで！（笑）",
   en:"Using Blender is wilder than riding a jet, tbh, omg.",
-  media:["media/blender-1.mp4","media/blender-2.mp4","media/blender-1.jpg","media/blender-2.jpg","media/blender-3.jpg"]},
+  media:["blender-1.mp4","blender-2.mp4","blender-1.jpg","blender-2.jpg","blender-3.jpg"]},
  {title:"Unreal Engine",
   ja:"かなりスムーズ！（笑）まだ勉強中だけど、これからもっと完成度の高い作品を作っていきたいな。",
   en:"Pretty smooth, eheh. I'm still learning, and I'm looking forward to making more polished projects in the future.",
-  media:["media/unreal-1.mp4","media/unreal-2.mp4"]}
+  media:["unreal-1.mp4","unreal-2.mp4"]}
 ];
 /* =============================================== */
 
@@ -322,7 +321,8 @@ function renderWorks(){
     $('.no',el).textContent=String(wi+1).padStart(2,'0');$('h3',el).textContent=w.title;
     $('p',el).textContent=w[lang];$('.stage-hint',el).textContent=T.hint;
     var b={el:el,w:w,stage:$('.stage',el),dots:$('.dots',el),items:[],vis:[],idx:-1,ph:null};
-    w.media.forEach(function(src){
+    w.media.forEach(function(raw){
+      var src=raw.indexOf('yt:')===0?raw:MEDIA_DIR+raw;
       var kind=kindOf(src),s=document.createElement('div'),m,it={el:s,kind:kind,src:src,failed:false,media:null};
       s.className='slide';
       function fail(){if(it.failed)return;it.failed=true;s.classList.add('gone');refresh(b);}
