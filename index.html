@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ElTakeshi – Game Developer</title>
-<meta name="description" content="Portfolio of ElTakeshi: Roblox, Blender, Unreal Engine, and game development.">
+<title>タケシ – Roblox デベロッパー</title>
+<meta name="description" content="Portfolio of Takeshi, a Roblox game developer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Nunito:wght@400;600;800&family=Gochi+Hand&family=Yusei+Magic&family=Shippori+Mincho:wght@400;600&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
@@ -108,6 +108,10 @@ footer{position:relative;z-index:5;text-align:center;padding:0 0 70px;font:600 .
 .dots button{width:26px;height:4px;padding:0;border:0;border-radius:4px;background:rgba(255,255,255,.4);cursor:pointer;transition:background .4s,width .5s var(--ease)}
 .dots button.on{background:#fff;width:44px}
 
+.slide video{width:100%;height:100%;object-fit:cover;display:block}
+.slide.gone{display:none}
+.stage[data-kind="video"]::after,.stage[data-kind="yt"]::after{content:"▶ VIDEO";position:absolute;top:12px;left:12px;z-index:2;padding:4px 12px;border-radius:99px;background:rgba(15,24,18,.72);font:700 .68rem var(--sans);letter-spacing:.2em;text-shadow:none}
+.stage-hint{margin-top:10px;font:600 .7rem var(--sans);letter-spacing:.22em;opacity:.75}
 /* viewer */
 dialog#viewer{border:0;padding:0;background:transparent;max-width:min(94vw,1100px);width:100%;overflow:visible}
 dialog#viewer::backdrop{background:rgba(8,14,10,.86)}
@@ -138,13 +142,14 @@ dialog#viewer::backdrop{background:rgba(8,14,10,.86)}
 <div class="ui tl-name"><b data-i="name">タケシ</b><span data-i="role"></span></div>
 <div class="ui tr">
   <small>PORTFOLIO · 2026</small>
+  <!-- EDIT: your GitHub link -->
+  <a class="circ" href="https://github.com/" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
   <button class="pill" id="lang" type="button" aria-label="Language">English</button>
 </div>
 <div class="ui vert" data-i="vert"></div>
 <div class="ui bl" data-i="tag"></div>
 <button id="sound" type="button" aria-pressed="false"></button>
 <audio id="bgm" src="audio/bg.mp3" loop preload="none"></audio>
-
 
 <main>
   <section id="hero" class="hero">
@@ -180,12 +185,16 @@ dialog#viewer::backdrop{background:rgba(8,14,10,.86)}
       <h2 class="rv" data-i="contactH"></h2>
       <p class="rv" style="--d:1" data-i="contactP"></p>
       <div class="links rv" style="--d:2">
-        <a href="https://discord.com/users/1252463582625660951" target="_blank" rel="noopener noreferrer">Discord · ieatcatsandnoodle</a>
+        <!-- EDIT: your real links -->
+        <a href="https://www.roblox.com/users/49282864/profile" data-i="lRoblox"></a>
+        <a href="https://www.roblox.com/groups/" data-i="lGroup"></a>
+        <a href="https://discord.com/">Discord</a>
+        <a href="mailto:you@example.com" data-i="lMail"></a>
       </div>
     </div>
   </section>
 </main>
-<footer>© 2026 ElTakeshi</footer>
+<footer>© 2026 Takeshi</footer>
 
 <dialog id="viewer" aria-label="Media viewer">
   <button id="viewerClose" type="button"></button>
@@ -196,35 +205,62 @@ dialog#viewer::backdrop{background:rgba(8,14,10,.86)}
 <script>
 /* ================== EDIT HERE ================== */
 var TEXT={
- ja:{name:"ElTakeshi",role:"ゲーム開発 · ソフトウェア",vert:"GAME DEV · ROBLOX · BLENDER · UNREAL",tag:"CODE · BUILD · PLAY",scroll:"スクロール",
-  heroTitle:"ゲームをつくる",
-  heroP:"Robloxでわいわい開発中。Blenderも練習中。Unreal Engineはかなりスムーズで、これからもっと学んで未来に向けて磨いていきます。",
-  aboutH:"いま学んでいること",
-  about1:"バックエンド開発、リバースエンジニアリング、ソフトウェアエンジニアリング、ゲーム開発を勉強中です。小さく作って、試して、少しずつ上手くなりたいです。",
-  about2:"Robloxの開発は楽しい！たまに「dabadabedo」みたいなクレイジーなものも作りたい。Blenderはジェット機を操縦するより難しい気がする…でも練習中。",
-  resumeH:"学習ログ",worksH:"制作物",contactH:"お問い合わせ",
+ ja:{name:"タケシ",role:"ゲームデベロッパー",vert:"ROBLOX DEVELOPER",tag:"コード · アート · 遊び",scroll:"スクロール",
+  heroTitle:"タケシについて",
+  heroP:"タケシです。大阪大学でソフトウェア工学を学び、Robloxでゲームを作っています。コードとアートが出会う場所で、遊びごころのある表現を探しています。",
+  aboutH:"自己紹介",
+  about1:"ひとりで、ときには友達と、Robloxのゲームを作っています。世界を作り、動きをスクリプトで組み、遊んで気持ちいいところまで磨き上げる、その全部が好きです。",
+  about2:"Roblox Studio と Luau でゲームを作りながら、バックエンド開発とリバースエンジニアリングを勉強中です。ソフトウェアエンジニアとして、もっと難しい技術に挑戦していきたいです。",
+  resumeH:"経歴",worksH:"制作物",contactH:"お問い合わせ",
   contactP:"一緒に作りたい方、ゲームのアイデアがある方は、お気軽にご連絡ください。",
   lRoblox:"Roblox プロフィール",lGroup:"Roblox グループ",lMail:"メール",
-  video:"▶ 動画を見る",play:"Roblox で遊ぶ",close:"閉じる ✕",on:"🔊 サウンド ON",off:"🔇 サウンド OFF",nofile:"音声ファイルがありません",langBtn:"English",title:"タケシ – Roblox デベロッパー"},
+  hint:"クリックで拡大",close:"閉じる ✕",on:"🔊 サウンド ON",off:"🔇 サウンド OFF",nofile:"音声ファイルがありません",langBtn:"English",title:"タケシ – Roblox デベロッパー"},
  en:{name:"Takeshi",role:"Game Developer",vert:"ROBLOX DEVELOPER",tag:"CODE · ART · PLAY",scroll:"SCROLL",
-  heroTitle:"Making games",
-  heroP:"I’m having a blast developing on Roblox. Blender is harder than flying a jet, tbh. Unreal feels smooth, and I’m learning more so I can polish things up in the future!",
-  aboutH:"What I’m learning",
-  about1:"Currently learning backend development, reverse engineering, software engineering, and game development. I like building things, testing them, and getting better one step at a time.",
-  about2:"Roblox developing is fun, and I want to make some totally crazy stuff like dabadabedo. Blender is a struggle, but I’m sticking with it. Unreal feels smooth so far—more learning and polishing ahead!",
-  resumeH:"Learning log",worksH:"Works",contactH:"Contact",
-  contactP:"Let’s make something fun! Say hi to me on Discord.",
+  heroTitle:"About Takeshi",
+  heroP:"I'm Takeshi. I studied software engineering at Osaka University and I build games on Roblox, exploring playful ideas where code meets art.",
+  aboutH:"About",
+  about1:"I make Roblox games on my own, and sometimes with friends. I love the whole process: building the world, scripting how it moves, and polishing it until it feels good to play.",
+  about2:"I work in Roblox Studio and Luau, and I'm learning back-end development and reverse engineering. As a software engineer, I want to keep taking on harder technical problems.",
+  resumeH:"Résumé",worksH:"Works",contactH:"Contact",
+  contactP:"Want to build something together, or have a game idea? Send me a message.",
   lRoblox:"Roblox profile",lGroup:"Roblox group",lMail:"Email",
-  video:"▶ Watch video",play:"Play on Roblox",close:"Close ✕",on:"🔊 Sound on",off:"🔇 Sound off",nofile:"No audio file yet",langBtn:"日本語",title:"Takeshi – Roblox Developer"}
+  hint:"Click to enlarge",close:"Close ✕",on:"🔊 Sound on",off:"🔇 Sound off",nofile:"No audio file yet",langBtn:"日本語",title:"Takeshi – Roblox Developer"}
 };
 var RESUME=[
- {date:{ja:"現在",en:"Present"},title:{ja:"学習中の開発者",en:"Learning Developer"},role:{ja:"ゲーム · ソフトウェア",en:"Game dev · software"},pts:{ja:["学習：バックエンド開発、リバースエンジニアリング","練習：ゲーム制作、ソフトウェアエンジニアリング"],en:["Learning: backend development and reverse engineering","Practicing: game development and software engineering"]}}
+ {date:{ja:"2024 – 2026",en:"2024 – 2026"},title:{ja:"大阪大学",en:"Osaka University"},role:{ja:"ソフトウェア工学 学士 (B.S.)",en:"B.S. in Software Engineering"},pts:{ja:[],en:[]}},
+ // EDIT: delete any line below that is not true for you
+ {date:{ja:"現在",en:"Present"},title:{ja:"ソフトウェアエンジニア · ゲームデベロッパー",en:"Software Engineer · Game Developer"},
+  role:{ja:"学習中：バックエンド開発 / リバースエンジニアリング",en:"Learning: back-end development / reverse engineering"},
+  pts:{ja:[
+   "Luau でサーバーとクライアントのスクリプトを連携させ、同期するゲームイベントを実装",
+   "スクリプトで動く壁とスライドドアを持つ、変化する迷路のロジックを実装",
+   "3種類の武器（拳・剣・短剣）を持つ近接戦闘システムとアニメーションに取り組み",
+   "サードパーティ製シューティングフレームワーク（XSF 3.0.0）を自分のゲームに統合",
+   "オーナーIDとグループIDをもとにした管理者・権限システムを設定"],
+  en:[
+   "Wrote server and client Luau scripts that talk to each other to run synced game events",
+   "Implemented shifting-maze logic: moving walls and sliding doors driven by scripts",
+   "Worked on a melee combat system (fist, sword, dagger) with animations",
+   "Integrated a third-party shooter framework (XSF 3.0.0) into my own game",
+   "Configured admin and permission systems around owner and group IDs"]}}
 ];
+// ONE entry per category. List your files in "media". Videos (.mp4) and images (.jpg/.png) cycle as you scroll.
+// A file that does not exist is skipped automatically, so you can list extras and upload them later.
+// For a big video, upload it to YouTube and write "yt:VIDEO_ID" instead of a file name.
 var WORKS=[
- {title:"Roblox 01 — [Game Name]",ja:"Roblox開発って楽しい！ここでクレイジーなものを作ってます。",en:"I enjoy Roblox developing! This is where I make silly, chaotic things like dabadabedo.",link:"https://www.roblox.com/",video:"media/roblox-1.mp4",images:["media/roblox-1.jpg","media/roblox-2.jpg"]},
- {title:"Roblox 02 — [Game Name]",ja:"2つ目のRoblox作品。説明を自分のゲームに合わせて書き換えてね。",en:"My second Roblox project. Replace this line with what the game is about.",link:"https://www.roblox.com/",video:"media/roblox-2.mp4",images:["media/roblox-3.jpg","media/roblox-4.jpg"]},
- {title:"Blender — [Project Name]",ja:"Blenderを使うの、ジェット機を操縦するより難しい気がする…でも練習中！",en:"Using Blender is harder than flying a jet, tbh… but I’m learning!",link:"#",images:["media/blender-1.jpg","media/blender-2.jpg"]},
- {title:"Unreal Engine — [Project Name]",ja:"Unreal Engineはかなりスムーズ。もっと学んで、これから作品を磨いていきます！",en:"Unreal Engine feels pretty smooth! I’m learning more and looking forward to polishing future projects.",link:"#",video:"media/unreal-1.mp4",images:[]}
+ {title:"Roblox",
+  ja:"Robloxで開発するのは楽しいし、最高！これからもダバダベドゥな、とんでもないものを作るよ（笑）",
+  en:"I enjoy Roblox developing, it's cool! And I'll keep making crazy things, dabadabedo, ahaha.",
+  link:{href:"https://www.roblox.com/users/49282864/profile",ja:"Roblox プロフィール",en:"Roblox profile"},
+  media:["media/roblox-1.mp4","media/roblox-2.mp4","media/roblox-1.jpg","media/roblox-2.jpg","media/roblox-3.jpg"]},
+ {title:"Blender",
+  ja:"Blenderを使うのは、ジェット機に乗るよりすごいよ、まじで！（笑）",
+  en:"Using Blender is wilder than riding a jet, tbh, omg.",
+  media:["media/blender-1.mp4","media/blender-2.mp4","media/blender-1.jpg","media/blender-2.jpg","media/blender-3.jpg"]},
+ {title:"Unreal Engine",
+  ja:"かなりスムーズ！（笑）まだ勉強中だけど、これからもっと完成度の高い作品を作っていきたいな。",
+  en:"Pretty smooth, eheh. I'm still learning, and I'm looking forward to making more polished projects in the future.",
+  media:["media/unreal-1.mp4","media/unreal-2.mp4"]}
 ];
 /* =============================================== */
 
@@ -277,43 +313,70 @@ function watch(){document.querySelectorAll('.rv:not(.in)').forEach(function(el){
 
 /* ---------- works ---------- */
 var blocks=[];
+function kindOf(src){if(src.indexOf('yt:')===0)return 'yt';return /\.(mp4|webm|mov|m4v)$/i.test(src)?'video':'image';}
 function renderWorks(){
   var list=$('#worksList'),T=TEXT[lang];list.innerHTML='';blocks=[];
   WORKS.forEach(function(w,wi){
-    var n=Math.max(1,w.images.length);
-    var el=document.createElement('article');el.className='wk';el.style.setProperty('--n',n);
-    el.innerHTML='<div class="wk-sticky"><div class="wk-in"><div class="wk-top"><span class="no"></span><h3></h3></div><div class="stage"></div><div class="dots"></div><div class="wk-bot"><p></p><div class="act"></div></div></div></div>';
-    $('.no',el).textContent=String(wi+1).padStart(2,'0');$('h3',el).textContent=w.title;$('p',el).textContent=w[lang];
-    var stage=$('.stage',el),dots=$('.dots',el),slides=[],ds=[];
-    w.images.forEach(function(src,i){
-      var s=document.createElement('div');s.className='slide';
-      var im=new Image();im.alt=w.title+' '+(i+1);im.loading='lazy';im.src=src;
-      im.onerror=function(){im.remove();s.classList.add('ph');s.textContent=src;};
-      s.appendChild(im);stage.appendChild(s);slides.push(s);
-      var d=document.createElement('button');d.type='button';d.setAttribute('aria-label',w.title+' '+(i+1));
-      d.onclick=function(){var top=el.getBoundingClientRect().top+scrollY,span=el.offsetHeight-innerHeight;scrollTo({top:top+(i+.5)/n*span,behavior:reduce?'auto':'smooth'});};
-      dots.appendChild(d);ds.push(d);
+    var el=document.createElement('article');el.className='wk';el.style.setProperty('--n',w.media.length);
+    el.innerHTML='<div class="wk-sticky"><div class="wk-in"><div class="wk-top"><span class="no"></span><h3></h3></div><div class="stage"></div><div class="dots"></div><div class="stage-hint"></div><div class="wk-bot"><p></p><div class="act"></div></div></div></div>';
+    $('.no',el).textContent=String(wi+1).padStart(2,'0');$('h3',el).textContent=w.title;
+    $('p',el).textContent=w[lang];$('.stage-hint',el).textContent=T.hint;
+    var b={el:el,w:w,stage:$('.stage',el),dots:$('.dots',el),items:[],vis:[],idx:-1,ph:null};
+    w.media.forEach(function(src){
+      var kind=kindOf(src),s=document.createElement('div'),m,it={el:s,kind:kind,src:src,failed:false,media:null};
+      s.className='slide';
+      function fail(){if(it.failed)return;it.failed=true;s.classList.add('gone');refresh(b);}
+      if(kind==='video'){m=document.createElement('video');m.muted=true;m.loop=true;m.playsInline=true;m.preload='metadata';m.setAttribute('muted','');m.onerror=fail;m.src=src;}
+      else{m=new Image();m.alt=w.title;m.onerror=fail;m.src=kind==='yt'?'https://img.youtube.com/vi/'+encodeURIComponent(src.slice(3))+'/hqdefault.jpg':src;}
+      it.media=m;s.appendChild(m);b.stage.appendChild(s);b.items.push(it);
     });
-    stage.onclick=function(){var b=blocks.filter(function(x){return x.el===el})[0];var cur=w.images[b?Math.max(0,b.idx):0];if(cur)openViewer('image',{file:cur});};
-    var act=$('.act',el);
-    if(w.video||w.youtube){var vb=document.createElement('button');vb.type='button';vb.textContent=T.video;
-      vb.onclick=function(){openViewer('video',w.video?{file:w.video,poster:w.images[0]}:{yt:w.youtube});};act.appendChild(vb);}
-    var a=document.createElement('a');a.href=w.link;a.textContent=T.play;a.target='_blank';a.rel='noopener';act.appendChild(a);
-    list.appendChild(el);blocks.push({el:el,n:n,slides:slides,ds:ds,idx:-1});
+    b.stage.onclick=function(){
+      var it=b.vis[Math.max(0,b.idx)];if(!it)return;
+      if(it.kind==='image')openViewer('image',{file:it.src});
+      else if(it.kind==='yt')openViewer('video',{yt:it.src.slice(3)});
+      else openViewer('video',{file:it.src});
+    };
+    if(w.link){var a=document.createElement('a');a.href=w.link.href;a.textContent=w.link[lang];a.target='_blank';a.rel='noopener';$('.act',el).appendChild(a);}
+    list.appendChild(el);blocks.push(b);refresh(b);
   });
+}
+function refresh(b){
+  b.vis=b.items.filter(function(i){return !i.failed;});
+  var n=Math.max(1,b.vis.length);b.el.style.setProperty('--n',n);
+  b.dots.innerHTML='';
+  b.vis.forEach(function(it,i){
+    var d=document.createElement('button');d.type='button';d.setAttribute('aria-label',b.w.title+' '+(i+1));
+    d.onclick=function(){var top=b.el.getBoundingClientRect().top+scrollY,span=b.el.offsetHeight-innerHeight;scrollTo({top:top+(i+.5)/n*span,behavior:reduce?'auto':'smooth'});};
+    b.dots.appendChild(d);
+  });
+  if(!b.vis.length&&b.items.every(function(i){return i.failed;})){
+    if(!b.ph){b.ph=document.createElement('div');b.ph.className='slide ph on';b.ph.textContent=b.items[0]?b.items[0].src:'';b.stage.appendChild(b.ph);}
+  }else if(b.ph){b.ph.remove();b.ph=null;}
+  b.idx=-1;setActive(b,0);
 }
 function setActive(b,i){
   if(b.idx===i)return;b.idx=i;
-  b.slides.forEach(function(s,k){s.classList.toggle('on',k===i);s.classList.toggle('prev',k<i);});
-  b.ds.forEach(function(d,k){d.classList.toggle('on',k===i);});
+  b.items.forEach(function(it){
+    if(it.failed)return;
+    var vi=b.vis.indexOf(it),on=vi===i;
+    it.el.classList.toggle('on',on);it.el.classList.toggle('prev',vi<i);
+    if(it.kind==='video'&&it.media.play){
+      if(on&&!reduce){var pr=it.media.play();if(pr&&pr.catch)pr.catch(function(){});}else it.media.pause();
+    }
+  });
+  var cur=b.vis[i];b.stage.dataset.kind=cur?cur.kind:'';
+  Array.prototype.forEach.call(b.dots.children,function(d,k){d.classList.toggle('on',k===i);});
 }
 function updateWorks(){
   var vh=innerHeight;
   blocks.forEach(function(b){
     var r=b.el.getBoundingClientRect();
-    if(r.bottom<-vh||r.top>vh*2)return;
-    var p=Math.min(.9999,Math.max(0,-r.top/Math.max(1,r.height-vh)));
-    setActive(b,Math.floor(p*b.n));
+    if(r.bottom<-vh||r.top>vh*2){
+      if(b.idx!==-1){b.items.forEach(function(it){if(it.kind==='video'&&it.media.pause)it.media.pause();});b.idx=-1;}
+      return;
+    }
+    var n=Math.max(1,b.vis.length),p=Math.min(.9999,Math.max(0,-r.top/Math.max(1,r.height-vh)));
+    setActive(b,Math.floor(p*n));
   });
 }
 
@@ -400,5 +463,3 @@ applyText();resize();watch();frame();
 </script>
 </body>
 </html>
-
-
